@@ -1,0 +1,53 @@
+[project]
+name = "ecommerce-medallion-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "VictorHiroshi", email = "victor_hiroshi@hotmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "pyspark>=4.3.0",
+]
+
+[project.scripts]
+ecommerce-medallion-pipeline = "ecommerce_medallion_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pyrefly>=1.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+# pyproject.toml (trecho relevante)
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+# Regras recomendadas para um projeto de dados profissional
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+]
+ignore = ["E501"]
+
+[tool.pyrefly]
+strict = true # Descomenta para ativar o modo estrito
+project-includes = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src --cov-report=term-missing"
