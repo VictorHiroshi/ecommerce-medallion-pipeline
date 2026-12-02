@@ -2,16 +2,6 @@ from pyspark.sql import DataFrame, SparkSession, functions
 from pyspark.sql.types import StructType
 
 
-def create_spark_session(app_name: str = "EcommerceBronzeIngest") -> SparkSession:
-    return (
-        SparkSession.builder.appName(app_name)
-        # AQE (Adaptive Query Execution) para performance
-        .config("spark.sql.adaptive.enabled", "true")
-        .config("spark.sql.adaptive.coalescePartitions.enabled", "true")
-        .getOrCreate()
-    )
-
-
 def ingest_csv_to_bronze(
     spark: SparkSession,
     source_path: str,

@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from pyspark.sql import SparkSession
 from pyspark.sql.types import (
     DoubleType,
     IntegerType,
@@ -22,7 +25,7 @@ SALES_SCHEMA = StructType(
 )
 
 
-def test_ingest_csv_to_bronze(spark_session, tmp_path):
+def test_ingest_csv_to_bronze(spark_session: SparkSession, tmp_path: Path) -> None:
     """Testa a ingestão de CSV para Parquet com schema explícito."""
     # 1. Arrange: cria um CSV de amostra num diretório temporário
     sample_csv = tmp_path / "sales_sample.csv"

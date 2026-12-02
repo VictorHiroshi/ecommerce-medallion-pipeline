@@ -6,8 +6,9 @@ readme = "README.md"
 authors = [
     { name = "VictorHiroshi", email = "victor_hiroshi@hotmail.com" }
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.14"
 dependencies = [
+    "pandas<3.1", # PySpark ainda não é compatível com pandas >= 3.1.0
     "pyspark>=4.3.0",
 ]
 
@@ -30,7 +31,7 @@ dev = [
 # pyproject.toml (trecho relevante)
 [tool.ruff]
 line-length = 100
-target-version = "py315"
+target-version = "py314"
 
 [tool.ruff.lint]
 # Regras recomendadas para um projeto de dados profissional
@@ -45,8 +46,9 @@ select = [
 ignore = ["E501"]
 
 [tool.pyrefly]
-strict = true # Descomenta para ativar o modo estrito
+preset = "strict"
 project-includes = ["src", "tests"]
+ignore-missing-imports = ["airflow", "airflow.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
