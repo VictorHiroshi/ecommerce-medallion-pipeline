@@ -1,14 +1,18 @@
+from pathlib import Path
+
+from pyspark.sql import DataFrame, SparkSession
+
 from silver.transform import build_silver_sales, clean_customers, clean_sales
 
 
-def test_clean_sales_remove_duplicates_and_invalid(sample_sales):
+def test_clean_sales_remove_duplicates_and_invalid(sample_sales: DataFrame) -> None:
     result = clean_sales(sample_sales)
     assert result.count() == 2
     order_ids = {row["order_id"] for row in result.collect()}
     assert order_ids == {"o1", "o2"}
 
 
-def test_clean_customers_keeps_most_recent(sample_customers):
+def test_clean_customers_keeps_most_recent(sample_customers: DataFrame) -> None:
     result = clean_customers(sample_customers)
     assert result.count() == 2
     alice = result.filter("customer_id == 'c1'").first()
@@ -17,8 +21,12 @@ def test_clean_customers_keeps_most_recent(sample_customers):
 
 
 def test_build_silver_sales_enriches_and_calculates_total(
-    spark_session, sample_sales, sample_customers, sample_products, tmp_path
-):
+    spark_session: SparkSession,
+    sample_sales: DataFrame,
+    sample_customers: DataFrame,
+    sample_products: DataFrame,
+    tmp_path: Path,
+) -> None:
     bronze_sales_path = str(tmp_path / "bronze_sales")
     bronze_customers_path = str(tmp_path / "bronze_customers")
     bronze_products_path = str(tmp_path / "bronze_products")
